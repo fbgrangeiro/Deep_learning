@@ -1,0 +1,26 @@
+# -----------------------------------------------------------------------------
+# Datasets — NAO versionados de proposito.
+# Cada notebook baixa e extrai o proprio dataset do repositorio UCI na primeira
+# execucao (ver README, secao "Execucao"). Versionar ~270 MB de dado publico
+# inflaria o repositorio sem ganho de reprodutibilidade.
+# -----------------------------------------------------------------------------
+projeto1_mlp/data/
+projeto2_cnn1d/data/
+
+# -----------------------------------------------------------------------------
+# Artefatos de execucao do Python
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# -----------------------------------------------------------------------------
+# Sistema operacional / editor
+# -----------------------------------------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

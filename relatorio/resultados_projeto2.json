@@ -1,0 +1,519 @@
+{
+  "dataset": {
+    "n_train": 5588,
+    "n_val": 1764,
+    "n_test": 2947,
+    "canais": 9,
+    "timesteps": 128,
+    "fs": 50,
+    "sujeitos_val": [
+      3,
+      15,
+      16,
+      21,
+      22
+    ]
+  },
+  "campo_receptivo": [
+    {
+      "camada": "conv1a",
+      "kernel": 7,
+      "stride": 1,
+      "campo_receptivo": 7,
+      "jump": 1,
+      "duracao_s": 0.14
+    },
+    {
+      "camada": "conv1b",
+      "kernel": 7,
+      "stride": 1,
+      "campo_receptivo": 13,
+      "jump": 1,
+      "duracao_s": 0.26
+    },
+    {
+      "camada": "maxpool1",
+      "kernel": 2,
+      "stride": 2,
+      "campo_receptivo": 14,
+      "jump": 2,
+      "duracao_s": 0.28
+    },
+    {
+      "camada": "conv2a",
+      "kernel": 5,
+      "stride": 1,
+      "campo_receptivo": 22,
+      "jump": 2,
+      "duracao_s": 0.44
+    },
+    {
+      "camada": "conv2b",
+      "kernel": 5,
+      "stride": 1,
+      "campo_receptivo": 30,
+      "jump": 2,
+      "duracao_s": 0.6
+    },
+    {
+      "camada": "maxpool2",
+      "kernel": 2,
+      "stride": 2,
+      "campo_receptivo": 32,
+      "jump": 4,
+      "duracao_s": 0.64
+    },
+    {
+      "camada": "conv3a",
+      "kernel": 3,
+      "stride": 1,
+      "campo_receptivo": 40,
+      "jump": 4,
+      "duracao_s": 0.8
+    },
+    {
+      "camada": "conv3b",
+      "kernel": 3,
+      "stride": 1,
+      "campo_receptivo": 48,
+      "jump": 4,
+      "duracao_s": 0.96
+    },
+    {
+      "camada": "maxpool3",
+      "kernel": 2,
+      "stride": 2,
+      "campo_receptivo": 52,
+      "jump": 8,
+      "duracao_s": 1.04
+    }
+  ],
+  "baselines": {
+    "Classe majoritaria": {
+      "acc": 0.18221920597217509,
+      "f1": 0.05137772675086108
+    },
+    "Estatisticas simples (45) + LogReg": {
+      "acc": 0.8089582626399728,
+      "f1": 0.8069250091490104
+    },
+    "561 atributos dos autores + LogReg": {
+      "acc": 0.9467254835425857,
+      "f1": 0.9464495079846719
+    },
+    "561 atributos dos autores + RandomForest": {
+      "acc": 0.8849677638276213,
+      "f1": 0.8819441314583957
+    },
+    "MLP sobre sinal achatado (1152)": {
+      "acc": 0.8931116389548693,
+      "f1": 0.8935122578526112
+    }
+  },
+  "varredura_lr": [
+    {
+      "lr": 0.0003,
+      "val_f1": 0.9359861965114854,
+      "epoca": 9,
+      "gn_max": 6.53708258835838,
+      "val_loss_min": 0.21225549995713358
+    },
+    {
+      "lr": 0.001,
+      "val_f1": 0.9395117295060342,
+      "epoca": 6,
+      "gn_max": 8.873139921316831,
+      "val_loss_min": 0.23295512320283723
+    },
+    {
+      "lr": 0.003,
+      "val_f1": 0.9265163126645849,
+      "epoca": 1,
+      "gn_max": 6.093482585172135,
+      "val_loss_min": 0.27458069787747197
+    }
+  ],
+  "kernels": [
+    {
+      "kernels": "(3, 3, 3)",
+      "campo_receptivo": 36,
+      "duracao_s": 0.72,
+      "params": 97766,
+      "val_f1": 0.9257626433645454,
+      "epoca": 6
+    },
+    {
+      "kernels": "(7, 5, 3)",
+      "campo_receptivo": 52,
+      "duracao_s": 1.04,
+      "params": 115302,
+      "val_f1": 0.9356898908643946,
+      "epoca": 6
+    },
+    {
+      "kernels": "(11, 7, 5)",
+      "campo_receptivo": 84,
+      "duracao_s": 1.68,
+      "params": 181990,
+      "val_f1": 0.9284676989545743,
+      "epoca": 3
+    },
+    {
+      "kernels": "(15, 11, 7)",
+      "campo_receptivo": 124,
+      "duracao_s": 2.48,
+      "params": 260966,
+      "val_f1": 0.9250874418483502,
+      "epoca": 4
+    }
+  ],
+  "variantes": [
+    {
+      "variante": "3 blocos + GAP + BN (referência)",
+      "params": 115302,
+      "val_f1": 0.9367782467318636,
+      "val_f1_ep5": 0.9284361503988775,
+      "gap": 0.029367860447105043,
+      "seg": 105.3
+    },
+    {
+      "variante": "2 blocos (32,64)",
+      "params": 40678,
+      "val_f1": 0.9223875246942038,
+      "val_f1_ep5": 0.9052003932151428,
+      "gap": 0.05017101462550477,
+      "seg": 75.5
+    },
+    {
+      "variante": "4 blocos (32,64,128,128)",
+      "params": 214118,
+      "val_f1": 0.9286926225839753,
+      "val_f1_ep5": 0.9185571292495398,
+      "gap": 0.03285873061529154,
+      "seg": 94.2
+    },
+    {
+      "variante": "cabeça Flatten (sem GAP)",
+      "params": 126822,
+      "val_f1": 0.9347319961471213,
+      "val_f1_ep5": 0.9026625701674841,
+      "gap": 0.0397750737545457,
+      "seg": 91.6
+    },
+    {
+      "variante": "sem BatchNorm",
+      "params": 114854,
+      "val_f1": 0.9258493902576439,
+      "val_f1_ep5": 0.9097940194424642,
+      "gap": 0.05987370802383307,
+      "seg": 68.9
+    },
+    {
+      "variante": "GroupNorm(1) ≈ LayerNorm",
+      "params": 115302,
+      "val_f1": 0.943431308493588,
+      "val_f1_ep5": 0.8750614903546169,
+      "gap": 0.030421198864246657,
+      "seg": 92.6
+    }
+  ],
+  "augmentation": [
+    {
+      "config": "sem augmentation",
+      "val_f1": 0.9349161862974219,
+      "train_f1_final": 0.9765171411848375,
+      "val_f1_final": 0.8910271795885417,
+      "gap_final": 0.08548996159629574,
+      "gap_melhor_epoca": 0.03156165064835004
+    },
+    {
+      "config": "com augmentation",
+      "val_f1": 0.9387175694697326,
+      "train_f1_final": 0.9766923721231661,
+      "val_f1_final": 0.8946933661118329,
+      "gap_final": 0.08199900601133314,
+      "gap_melhor_epoca": 0.029769111624905364
+    }
+  ],
+  "diagnostico_normalizacao": {
+    "recall_por_classe": {
+      "WALKING": {
+        "recall — normalizacao por amostra": 0.895161,
+        "recall — normalizacao global": 0.985887,
+        "delta": 0.090726
+      },
+      "WALKING_UPSTAIRS": {
+        "recall — normalizacao por amostra": 0.88535,
+        "recall — normalizacao global": 0.902335,
+        "delta": 0.016985
+      },
+      "WALKING_DOWNSTAIRS": {
+        "recall — normalizacao por amostra": 0.940476,
+        "recall — normalizacao global": 1.0,
+        "delta": 0.059524
+      },
+      "SITTING": {
+        "recall — normalizacao por amostra": 0.845214,
+        "recall — normalizacao global": 0.771894,
+        "delta": -0.07332
+      },
+      "STANDING": {
+        "recall — normalizacao por amostra": 0.881579,
+        "recall — normalizacao global": 0.87406,
+        "delta": -0.007519
+      },
+      "LAYING": {
+        "recall — normalizacao por amostra": 0.860335,
+        "recall — normalizacao global": 0.949721,
+        "delta": 0.089385
+      }
+    },
+    "por_amostra": {
+      "acc": 0.8829317950458093,
+      "f1": 0.8894429128946086,
+      "bal_acc": 0.8846859652427375
+    },
+    "global": {
+      "acc": 0.9121140142517815,
+      "f1": 0.9126047524490231,
+      "bal_acc": 0.9139829112838557
+    },
+    "recall_dinamicas": [
+      0.9069959330900362,
+      0.9627408510832591
+    ],
+    "recall_estaticas": [
+      0.8623759973954388,
+      0.8652249714844519
+    ]
+  },
+  "final_curvas": {
+    "melhor_epoca": 61,
+    "epocas": 80,
+    "val_f1": 0.9369541074483577,
+    "gap_f1_melhor_epoca": 0.04303943648396569,
+    "gap_f1_final": 0.054065710011830914,
+    "val_loss_min": 0.22197243878976897,
+    "val_loss_final": 0.561221319524246,
+    "val_loss_std_ult15": 0.01912616448967366,
+    "gn_max_ep1": 6.352593860426223,
+    "n_params": 115302
+  },
+  "teste": {
+    "cnn": {
+      "acc": 0.9182219205972175,
+      "f1": 0.9188642005730044,
+      "bal_acc": 0.9194232034352189
+    },
+    "comparativo": {
+      "Classe majoritaria": {
+        "acc": 0.182219,
+        "f1": 0.051378,
+        "params": NaN
+      },
+      "Estatisticas simples (45) + LogReg": {
+        "acc": 0.808958,
+        "f1": 0.806925,
+        "params": NaN
+      },
+      "561 atributos dos autores + LogReg": {
+        "acc": 0.946725,
+        "f1": 0.94645,
+        "params": NaN
+      },
+      "561 atributos dos autores + RandomForest": {
+        "acc": 0.884968,
+        "f1": 0.881944,
+        "params": NaN
+      },
+      "MLP sobre sinal achatado (1152)": {
+        "acc": 0.893112,
+        "f1": 0.893512,
+        "params": 329606.0
+      },
+      "CNN 1D (este trabalho)": {
+        "acc": 0.918222,
+        "f1": 0.918864,
+        "params": 115302.0
+      }
+    }
+  },
+  "matriz_confusao": {
+    "cm": [
+      [
+        474,
+        0,
+        22,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        424,
+        33,
+        14,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        420,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        389,
+        101,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        70,
+        462,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        537
+      ]
+    ],
+    "erros": 241,
+    "inter_grupo": 15,
+    "pares_top": [
+      [
+        "SITTING",
+        "STANDING",
+        101
+      ],
+      [
+        "STANDING",
+        "SITTING",
+        70
+      ],
+      [
+        "WALKING_UPSTAIRS",
+        "WALKING_DOWNSTAIRS",
+        33
+      ],
+      [
+        "WALKING",
+        "WALKING_DOWNSTAIRS",
+        22
+      ],
+      [
+        "WALKING_UPSTAIRS",
+        "SITTING",
+        14
+      ],
+      [
+        "SITTING",
+        "WALKING_UPSTAIRS",
+        1
+      ]
+    ]
+  },
+  "por_sujeito": {
+    "2": {
+      "acuracia": 0.897351,
+      "janelas": 302
+    },
+    "4": {
+      "acuracia": 0.940063,
+      "janelas": 317
+    },
+    "9": {
+      "acuracia": 0.746528,
+      "janelas": 288
+    },
+    "10": {
+      "acuracia": 0.673469,
+      "janelas": 294
+    },
+    "12": {
+      "acuracia": 0.971875,
+      "janelas": 320
+    },
+    "13": {
+      "acuracia": 1.0,
+      "janelas": 327
+    },
+    "18": {
+      "acuracia": 0.997253,
+      "janelas": 364
+    },
+    "20": {
+      "acuracia": 0.966102,
+      "janelas": 354
+    },
+    "24": {
+      "acuracia": 1.0,
+      "janelas": 381
+    }
+  },
+  "alternativa_gru": {
+    "comparativo": {
+      "CNN 1D (Etapa 1)": {
+        "parametros": 115302.0,
+        "test_acc": 0.918222,
+        "test_f1": 0.918864,
+        "seg_por_epoca": 2.943612,
+        "melhor_epoca": 61.0,
+        "val_f1": 0.936954
+      },
+      "GRU bidirecional (alternativa)": {
+        "parametros": 104070.0,
+        "test_acc": 0.874449,
+        "test_f1": 0.874042,
+        "seg_por_epoca": 2.389628,
+        "melhor_epoca": 8.0,
+        "val_f1": 0.926342
+      }
+    },
+    "recall_cnn": [
+      0.9556451612903226,
+      0.9002123142250531,
+      1.0,
+      0.7922606924643585,
+      0.868421052631579,
+      1.0
+    ],
+    "recall_gru": [
+      0.8185483870967742,
+      0.8959660297239915,
+      0.9928571428571429,
+      0.8065173116089613,
+      0.8007518796992481,
+      0.9497206703910615
+    ]
+  },
+  "ambiente": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cu128",
+    "cuda": true,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti"
+  },
+  "hiperparametros_finais": {
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "epochs": 80,
+    "scheduler": "OneCycleLR(pct_start=0.15)",
+    "clip_grad": 1.0,
+    "dropout": 0.3,
+    "conv_dropout": 0.1,
+    "augmentation": "shift±16, escala±10%, jitter σ=0.02"
+  },
+  "checkpoint_final": "p2_FINAL.pt"
+}

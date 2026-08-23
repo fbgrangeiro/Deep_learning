@@ -1,0 +1,44 @@
+# =============================================================================
+# Deep Learning and Vision — Deep Neural Networks
+# Ambiente usado para produzir os resultados dos Projetos 1 e 2
+# Python 3.12.10 (Windows 11) — GPU NVIDIA GeForce RTX 5070 Ti (CUDA 12.8)
+# =============================================================================
+#
+# INSTALACAO COM GPU (recomendado — reproduz o ambiente original):
+#   pip install torch==2.11.0+cu128 torchvision==0.26.0+cu128 \
+#       --index-url https://download.pytorch.org/whl/cu128
+#   pip install -r requirements.txt
+#
+# INSTALACAO SOMENTE CPU (os notebooks detectam a ausencia de CUDA e rodam em CPU;
+# o tempo total de treinamento passa de ~15 min para ~1-2 h):
+#   pip install torch==2.11.0 torchvision==0.26.0
+#   pip install -r requirements.txt
+#
+# -----------------------------------------------------------------------------
+# Deep learning
+# -----------------------------------------------------------------------------
+torch==2.11.0
+torchvision==0.26.0
+tensorboard==2.21.0
+
+# -----------------------------------------------------------------------------
+# Dados, metricas e baselines classicos
+# -----------------------------------------------------------------------------
+numpy==2.4.1
+pandas==2.3.3
+scikit-learn==1.8.0
+scipy==1.17.1
+
+# -----------------------------------------------------------------------------
+# Visualizacao
+# -----------------------------------------------------------------------------
+matplotlib==3.10.8
+seaborn==0.13.2
+
+# -----------------------------------------------------------------------------
+# Execucao dos notebooks
+# -----------------------------------------------------------------------------
+jupyterlab==4.5.2
+ipykernel==7.1.0
+nbconvert==7.16.6
+nbclient==0.10.4
