@@ -1,3 +1,6 @@
+
+link do repositorio https://github.com/fbgrangeiro/Deep_learning
+
 # Deep Learning and Vision — Deep Neural Networks
 
 Entrega da disciplina: dois projetos práticos em PyTorch (MLP e CNN 1D) e três estudos de caso
