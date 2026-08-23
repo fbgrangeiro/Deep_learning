@@ -83,20 +83,8 @@ caso os dados já estejam em outro lugar do disco. Sem alteração nenhuma, o do
 Os notebooks fixam semente (`SEED = 42`) em `random`, `numpy` e `torch`. Pequenas variações de última
 casa decimal podem ocorrer entre GPUs diferentes por conta do não determinismo de kernels CUDA.
 
-### 3. Regerar o relatório em PDF
 
-```bash
-cd relatorio
-python gerar_pdf.py "Francisco Bruno Lopes Grangeiro"
-```
-
-Produz `relatorio.html` a partir dos JSONs e imprime o PDF via Chrome/Edge headless, já com o
-nome de arquivo exigido pela entrega. O nome completo vai para a capa; o nome do arquivo segue o
-template `nome_sobrenome` (primeiro e último elemento). Para usar o nome completo no arquivo:
-`python gerar_pdf.py "Francisco Bruno Lopes Grangeiro" --arquivo "francisco_bruno_lopes_grangeiro"`. Sem Chrome/Edge, abra `relatorio.html` no navegador e use
-*Imprimir → Salvar como PDF* (A4, margens padrão, sem cabeçalho/rodapé).
-
-### 4. TensorBoard
+### 3. TensorBoard
 
 ```bash
 tensorboard --logdir runs
@@ -118,7 +106,7 @@ Organização das *runs*:
 | `p2_diag/*` | diagnóstico da normalização de canais (antes e depois) |
 | `p2_alt/*` | GRU bidirecional — verificação empírica da alternativa arquitetural da Etapa 2 |
 
-### 5. Checkpoints
+### 4. Checkpoints
 
 Cada `.pt` guarda `model_state` (o `state_dict`), a configuração da arquitetura (`cfg`), a época, a
 métrica de validação e os metadados de pré-processamento. Recarga:
